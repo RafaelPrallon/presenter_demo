@@ -1,0 +1,117 @@
+<div class="container mt-5">
+  <h1 class="mb-4">📚 Blog - Lista de Posts</h1>
+  
+  <div class="row">
+    <div class="col-md-8">
+      <% if @posts.any? %>
+        <div class="list-group">
+          <% @posts.each do |presenter| %>
+            <div class="list-group-item">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="flex-grow-1">
+                  <!-- Usando Presenter para formatar o título -->
+                  <h5 class="mb-1">
+                    <%= link_to presenter.formatted_title, post_path(presenter.id), class: 'text-decoration-none' %>
+                  </h5>
+
+                  <!-- Usando Presenter para formatar status e autor -->
+                  <p class="mb-2">
+                    <span class="badge bg-light text-dark"><%= presenter.publication_status %></span>
+                    <small class="text-muted">por <%= presenter.author_name %></small>
+                  </p>
+
+                  <!-- Usando Presenter para preview do conteúdo -->
+                  <p class="mb-2 text-secondary">
+                    <%= presenter.preview_content %>
+                  </p>
+
+                  <!-- Usando Presenter para data formatada -->
+                  <small class="text-muted">
+                    📅 <%= presenter.formatted_published_at %>
+                  </small>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="alert alert-info" role="alert">
+          Nenhum post disponível. 📭
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Sidebar com informações sobre os padrões -->
+    <div class="col-md-4">
+      <div class="card mt-3">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">ℹ️ Padrões Utilizados</h5>
+        </div>
+        <div class="card-body small">
+          <h6>🎭 Presenter (nesta view)</h6>
+          <ul class="mb-3">
+            <li><code>formatted_title</code> - Trunca título</li>
+            <li><code>preview_content</code> - Limita conteúdo</li>
+            <li><code>formatted_published_at</code> - Formata data</li>
+            <li><code>publication_status</code> - Status legível</li>
+            <li><code>author_name</code> - Nome do autor</li>
+          </ul>
+
+          <h6>📊 View Object</h6>
+          <ul>
+            <li>Agregador de dados complexos</li>
+            <li>Usado na view de detalhes (show)</li>
+            <li>Combina múltiplas fontes de dados</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header bg-secondary text-white">
+          <h5 class="mb-0">📌 Diferenças</h5>
+        </div>
+        <div class="card-body small">
+          <table class="table table-sm">
+            <tr>
+              <th>Aspecto</th>
+              <th>Presenter</th>
+              <th>View Object</th>
+            </tr>
+            <tr>
+              <td><strong>Foco</strong></td>
+              <td>Formatação</td>
+              <td>Agregação</td>
+            </tr>
+            <tr>
+              <td><strong>Dados</strong></td>
+              <td>Um objeto</td>
+              <td>Múltiplas fontes</td>
+            </tr>
+            <tr>
+              <td><strong>Lógica</strong></td>
+              <td>Simples</td>
+              <td>Complexa</td>
+            </tr>
+            <tr>
+              <td><strong>Reutilização</strong></td>
+              <td>Altíssima</td>
+              <td>Alta</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+</style>
